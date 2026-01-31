@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>🌍 ANN-Based Air Quality Safety Classifier</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Segoe UI, Arial;
+  background:linear-gradient(135deg,#2BC0E4,#EAECC6);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.dashboard{
+  background:#fff;
+  width:720px;
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+h2{
+  text-align:center;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#666;
+  margin-bottom:20px;
+  font-size:14px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.card{
+  background:#f4f7fb;
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+}
+
+.card h4{
+  margin:0;
+  font-size:14px;
+  color:#333;
+}
+
+.card input{
+  margin-top:8px;
+  width:100%;
+  padding:6px;
+  border-radius:6px;
+  border:1px solid #ccc;
+  text-align:center;
+}
+
+button{
+  margin-top:20px;
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#007bff;
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#0056b3;
+}
+
+#result{
+  margin-top:18px;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+  <h2>🌍 Air Quality Safety Dashboard</h2>
+  <div class="subtitle">ANN-Based Air Quality Safety Classifier</div>
+
+  <div class="grid">
+    <div class="card">
+      <h4>PM2.5 (µg/m³)</h4>
+      <input type="number" id="pm25">
+    </div>
+
+    <div class="card">
+      <h4>PM10 (µg/m³)</h4>
+      <input type="number" id="pm10">
+    </div>
+
+    <div class="card">
+      <h4>NO₂ (ppb)</h4>
+      <input type="number" id="no2">
+    </div>
+
+    <div class="card">
+      <h4>SO₂ (ppb)</h4>
+      <input type="number" id="so2">
+    </div>
+
+    <div class="card">
+      <h4>CO (ppm)</h4>
+      <input type="number" id="co">
+    </div>
+
+    <div class="card">
+      <h4>O₃ (ppb)</h4>
+      <input type="number" id="o3">
+    </div>
+  </div>
+
+  <button onclick="checkAQ()">🔍 Check Air Quality</button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function checkAQ(){
+  const pm25 = +pm25El.value;
+  const pm10 = +pm10El.value;
+  const no2  = +no2El.value;
+  const so2  = +so2El.value;
+  const co   = +coEl.value;
+  const o3   = +o3El.value;
+
+  if(!pm25||!pm10||!no2||!so2||!co||!o3){
+    show("⚠️ Enter all pollutant values","orange");
+    return;
+  }
+
+  let label="Good 🟢", color="green";
+
+  if(pm25>250||pm10>430||no2>400||so2>800||co>15||o3>200){
+    label="Hazardous ☠️"; color="darkred";
+  }else if(pm25>150||pm10>350||no2>200||so2>500||co>10||o3>150){
+    label="Very Unhealthy 🔴"; color="red";
+  }else if(pm25>90||pm10>250||no2>100||so2>300||co>6||o3>100){
+    label="Unhealthy 🟠"; color="orange";
+  }else if(pm25>60||pm10>150||no2>50||so2>100||co>3||o3>70){
+    label="Moderate 🟡"; color="goldenrod";
+  }
+
+  show("Air Quality Level: "+label,color);
+}
+
+function show(text,color){
+  result.innerText=text;
+  result.style.color=color;
+}
+
+const pm25El=pm25,pm10El=pm10,no2El=no2,so2El=so2,coEl=co,o3El=o3;
+</script>
+
+</body>
+</html>
